@@ -68,7 +68,10 @@ Each raw entry has **Topic**, **Context**, and **Signal** fields that guide rout
 3. Decide: does this belong in the entry point itself, or in a detail page?
    - Core behavioral rules for a person → entry point (e.g., `the person.md`)
    - Activity-specific knowledge → detail page (e.g., `the person-code.md`)
-   - Compass mechanism/environment fact → `compass-environment.md` or `compass-guardrails.md`
+   - Compass mechanism/environment fact → one of the CompassInternal pages:
+     - **`compass-guardrails.md`** — only from corrections that reveal a *recurring* pattern. Format: name, one-sentence description, concrete instances, calibration/disambiguation test. Never pre-populate with hypotheticals.
+     - **`compass-environment.md`** — agent paths, shell version/quirks, scheduling config, notification channels, scripts, working file paths.
+     - **`compass-workarounds.md`** — tool/API/CLI issues with their workaround. Only when a solution was found and the issue is likely to recur. Format: `## [Tool/Context]` → `### [Problem]` → explanation → `**Workaround:** [solution]`.
 4. If no page exists for this topic yet, decide whether to create one (see criteria below).
 
 **When to create a new page:**

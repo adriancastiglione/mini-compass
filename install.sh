@@ -83,10 +83,10 @@ cp "$SCRIPT_DIR/skills/schedule/SKILL.md" "$COMPASS_HOME/skills/schedule/"
 cp "$SCRIPT_DIR/skills/schedule/backend-"*.md "$COMPASS_HOME/skills/schedule/"
 cp "$SCRIPT_DIR/skills/index.md" "$COMPASS_HOME/skills/"
 
-# --- Step 5: Copy wiki manifest (only if no wiki exists) ---
+# --- Step 5: Copy wiki (only if no wiki exists) ---
 if [ ! -f "$COMPASS_HOME/memory/index.md" ]; then
-    echo "Initializing empty wiki..."
-    cp "$SCRIPT_DIR/memory/index.md" "$COMPASS_HOME/memory/"
+    echo "Initializing wiki..."
+    cp "$SCRIPT_DIR/memory/"*.md "$COMPASS_HOME/memory/"
 fi
 
 # --- Step 6: Install agent.md ---
@@ -95,7 +95,9 @@ mkdir -p "$AGENT_DIR"
 sed "s|{{COMPASS_HOME}}|$COMPASS_HOME|g" "$SCRIPT_DIR/agent.md" > "$AGENT_DIR/Compass.agent.md"
 
 # Also replace in skills
-find "$COMPASS_HOME/skills" -name "*.md" -exec sed -i "s|{{COMPASS_HOME}}|$COMPASS_HOME|g" {} \;
+find "$COMPASS_HOME/skills" -name "*.md" | while read -r file; do
+    sed "s|{{COMPASS_HOME}}|$COMPASS_HOME|g" "$file" > "$file.tmp" && mv "$file.tmp" "$file"
+done
 
 # --- Step 7: Initialize git repo ---
 if [ ! -d "$COMPASS_HOME/.git" ]; then

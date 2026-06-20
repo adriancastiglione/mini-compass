@@ -83,11 +83,11 @@ Copy-Item (Join-Path $ScriptDir "skills\schedule\SKILL.md") (Join-Path $CompassH
 Get-ChildItem (Join-Path $ScriptDir "skills\schedule\backend-*.md") | Copy-Item -Destination (Join-Path $CompassHome "skills\schedule\") -Force
 Copy-Item (Join-Path $ScriptDir "skills\index.md") (Join-Path $CompassHome "skills\") -Force
 
-# --- Step 5: Copy wiki manifest (only if no wiki exists) ---
+# --- Step 5: Copy wiki (only if no wiki exists) ---
 $indexPath = Join-Path $CompassHome "memory\index.md"
 if (-not (Test-Path $indexPath)) {
-    Write-Host "Initializing empty wiki..."
-    Copy-Item (Join-Path $ScriptDir "memory\index.md") (Join-Path $CompassHome "memory\") -Force
+    Write-Host "Initializing wiki..."
+    Get-ChildItem (Join-Path $ScriptDir "memory") -Filter "*.md" | Copy-Item -Destination (Join-Path $CompassHome "memory\") -Force
 }
 
 # --- Step 6: Install agent.md ---
